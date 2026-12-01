@@ -36,4 +36,11 @@ if(BUILD_TESTING)
     add_executable(interface_headers_tests tests/InterfaceHeadersTests.cpp)
     target_link_libraries(interface_headers_tests PRIVATE minigit_paths)
     add_test(NAME interface_headers_tests COMMAND interface_headers_tests)
+
+    # Integration test: runs the real minigit program in a scratch folder
+    add_test(NAME minigit_init_integration
+             COMMAND ${CMAKE_COMMAND}
+                     -DMINIGIT=$<TARGET_FILE:minigit>
+                     -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/init_integration
+                     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/init_integration.cmake)
 endif()
