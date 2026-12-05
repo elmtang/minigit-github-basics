@@ -32,7 +32,7 @@ bool checkConstruction(const std::filesystem::path& indexFile)
     return true;
 }
 
-} // namespace
+} 
 
 int main()
 {
